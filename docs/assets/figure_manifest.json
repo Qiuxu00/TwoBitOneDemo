@@ -1,0 +1,20 @@
+{
+  "generator": "draw.io desktop CLI",
+  "editable": true,
+  "reference": "Submitted manuscript: 4871_file_Paper (1).pdf",
+  "style": "Paper figures: Times New Roman, original method colors, black axes and original series colors",
+  "sources": [
+    {
+      "path": "source/overview.drawio",
+      "sha256": "4e984a81b8b55138049aafc601dfbdbbbb5a837760a807e2a41fe4489a6e27eb"
+    },
+    {
+      "path": "source/recovery.drawio",
+      "sha256": "f99d5f8714fac3519642b9a0102ba21aafeb13ee5c675f5ac18eac133adaf8e1"
+    },
+    {
+      "path": "source/runtime.drawio",
+      "sha256": "641f7516a8d7cfd5e4e19e799bdb5519aa0b3f4f2a8871ee1b474e7e03c44bf4"
+    }
+  ]
+}

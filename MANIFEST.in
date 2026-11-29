@@ -1,0 +1,10 @@
+include README.md LICENSE THIRD_PARTY_NOTICES.md CONTRIBUTING.md
+recursive-include licenses *
+recursive-include configs *.json
+recursive-include model_zoo *.json *.md
+recursive-include docs *.md *.svg *.png *.drawio *.json
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include provenance *.json
+recursive-include third_party/transformers-openvla-oft *.py *.md LICENSE* NOTICE*
+global-exclude *.pyc

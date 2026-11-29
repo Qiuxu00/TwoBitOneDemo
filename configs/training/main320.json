@@ -1,0 +1,20 @@
+{
+  "recipe": "main320",
+  "source_run": "w2a4_single_320_b4_20261104",
+  "train_observations": 320,
+  "train_trajectories": 40,
+  "development_observations": 640,
+  "development_trajectories": 80,
+  "observations_per_trajectory": 8,
+  "seed": 7,
+  "slide": 0,
+  "batch_size": 4,
+  "quantization": {"weight_bits": 2, "activation_bits": 4, "group_size": 64, "language_projections": 224, "rotation": false},
+  "teacher": {"precision": "W4A4", "frozen": true, "recipe": "teacher_w4a4.json"},
+  "block_epochs": {"first_3": 10, "middle_26": 6, "last_3": 10},
+  "stage_i": {"trainable": ["clip_logits"], "optimizer": "AdamW", "learning_rate": 0.01, "weight_decay": 0, "gradient_clip": 1, "updates": 17280},
+  "stage_ii": {"trainable": ["lowrank_U", "lowrank_V", "theta"], "rank": 32, "alpha": 16, "uv_learning_rate": 0.0001, "theta_learning_rate": 0.001, "optimizer": "FP32StateAdam", "gradient_clip": 1, "updates": 17280},
+  "stage_iii": {"trainable": ["lowrank_U", "lowrank_V", "theta"], "epochs": 5, "updates": 400, "loss": "official_unnormalized_continuous_8x7_model_output_MSE", "action_head_frozen": true, "gradient_through_action_head": true, "selection": "development_MSE_including_epoch0", "block_checkpoint": true, "weight_row_checkpoint": false},
+  "export": "fold_UV_theta_into_packed_W2_no_LoRA_branch",
+  "reported_success": {"spatial": 125, "object": 120, "goal": 83, "long": 120, "total": 448, "trials": 600}
+}

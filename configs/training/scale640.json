@@ -1,0 +1,18 @@
+{
+  "recipe": "scale640",
+  "source_run": "w2a4_single_640_b4_20261114",
+  "train_observations": 640,
+  "train_trajectories": 80,
+  "development_observations": 640,
+  "development_trajectories": 80,
+  "selection": "original_320_unchanged_prefix_then_second_original_training_trajectory_per_task",
+  "seed": 7,
+  "slide": 0,
+  "batch_size": 4,
+  "teacher": "frozen_same_W4A4_teacher_as_main320",
+  "block_epochs": {"first_3": 10, "middle_26": 6, "last_3": 10},
+  "stage_i": {"learning_rate": 0.01, "updates": 34560},
+  "stage_ii": {"rank": 32, "alpha": 16, "uv_learning_rate": 0.0001, "theta_learning_rate": 0.001, "updates": 34560},
+  "stage_iii": {"epochs": 5, "updates": 800, "loss": "official_unnormalized_continuous_8x7_model_output_MSE"},
+  "memory_tracking": "phase-specific_original_Nov14_implementation"
+}

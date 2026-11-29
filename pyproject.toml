@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "w2a4-vla"
+version = "0.1.0"
+description = "Data-efficient three-stage W2A4 recovery and packed inference for vision-language-action policies"
+readme = "README.md"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/*"]
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.24,<2", "Pillow>=10", "PyYAML>=6", "safetensors>=0.4", "huggingface-hub>=0.24"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.2", "torchvision>=0.17"]
+oft = ["transformers==4.40.1", "tokenizers>=0.19,<0.20", "timm==0.9.10", "draccus==0.8.0", "einops>=0.7", "accelerate==0.25.0", "sentencepiece>=0.1.99", "tensorflow==2.15.0; python_version < '3.12'", "tensorflow==2.16.1; python_version == '3.12'", "requests>=2.31"]
+evaluation = ["imageio>=2.34", "imageio-ffmpeg>=0.6", "mujoco>=3.1,<4", "bddl>=1.0.1", "robosuite==1.4.1"]
+dev = ["pytest>=8", "ruff>=0.8", "build>=1.2"]
+
+[project.urls]
+Repository = "https://github.com/Qiuxu00/TwoBitOneDemo"
+Documentation = "https://github.com/Qiuxu00/TwoBitOneDemo/tree/main/docs"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+w2a4_vla = ["**/*.json", "**/*.cu", "**/*.cpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["cuda: requires a CUDA device and CUDA build toolchain", "integration: requires real upstream models or LIBERO data"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]

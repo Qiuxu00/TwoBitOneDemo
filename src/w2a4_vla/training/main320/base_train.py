@@ -1,0 +1,265 @@
+"""Fresh single-stage W2A4 LWC calibration, with true batches of four.
+
+The immutable weight source is the original BF16 model. The frozen W4A4
+model supplies reconstruction targets through its own prefix; it is not
+the weight initialization. This preserves the successful original base
+method while changing only the observation selection and batch size.
+"""
+from pathlib import Path
+import argparse
+import gc
+import json
+import time
+
+from . import common as c
+from . import batching
+
+
+def materialize(block):
+    import torch
+    with torch.no_grad():
+        for name in c.PROJECTIONS:
+            block.get_submodule(name).materialize_weight()
+
+
+def release(block):
+    for name in c.PROJECTIONS:
+        block.get_submodule(name).release_weight()
+
+
+def build_base_block(original, index=0):
+    block = c.runtime.build_block(original, stage='lwc', index=index)
+    names = c.parameters(block)
+    if len(names) != len(c.PROJECTIONS) or any(not n.endswith('.clip_logits') for n in names):
+        raise ValueError('The base trains only seven per-group clipping tensors')
+    return block
+
+
+def trim_updates(path, last_update):
+    if path.exists():
+        rows = [line for line in path.read_text().splitlines()
+                if json.loads(line)['update'] <= last_update]
+        path.write_text(''.join(line + '\n' for line in rows))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--assets', type=Path, default=c.DEFAULT_ASSETS)
+    parser.add_argument('--teacher', type=Path, default=c.DEFAULT_TEACHER)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--batch-size', type=int, default=c.BATCH_SIZE)
+    parser.add_argument('--learning-rate', type=float, default=.01)
+    parser.add_argument('--max-blocks', type=int, default=32)
+    args = parser.parse_args()
+    if args.batch_size != 4 or c.BATCH_SIZE != 4:
+        raise ValueError('This experiment uses a true batch of four observations')
+    torch, legacy, old, candidate = c.setup(args.teacher)
+    q = c.quantizers()
+    root = args.output
+    root.mkdir(parents=True, exist_ok=True)
+    assets = c.load_assets(args.assets)
+    protocol = dict(format='single_base_320_batch4_v1', stage='lwc', kind='single',
+        teacher_kind='w4a4', trainable='per_group_lwc_bounds', lora=False,
+        initialization='original_BF16_weights_clip_logits_4', inherited_w2_checkpoint=None,
+        weight_source='original_BF16', source_weights_frozen=True,
+        quantization='single_W2_to_BF16', weight_bits=2, activation_bits=4,
+        weight_group_size=64, activation_group_size=64, rotation=False,
+        seed=7, epochs_by_block=c.EPOCHS, train_count=320, validation_count=640,
+        batch_size=4, true_batched_forward=True, gradient_accumulation=False,
+        optimizer='AdamW', learning_rate=args.learning_rate, weight_decay=0,
+        optimizer_updates_per_epoch=80, expected_total_updates=80 * sum(c.EPOCHS[:args.max_blocks]),
+        loss='complete_block_valid_position_mse',
+        loss_reduction='mean_of_per_observation_valid_position_mse',
+        student_prefix='own_selected_exported_prefix', teacher_prefix='own_fixed_w4_prefix',
+        development_schedule='epoch0_even_epochs_and_final',
+        assets=str(args.assets), assets_sha256=c.digest(args.assets), teacher=str(args.teacher),
+        teacher_manifest_sha256=c.digest(args.teacher / 'manifest.json'),
+        max_blocks=args.max_blocks,
+        source_sha256={p.name: c.digest(p) for p in c.HERE.glob('*.py')})
+    if (root / 'configuration.json').exists():
+        previous = c.read(root / 'configuration.json')
+        for key in ('format', 'initialization', 'seed', 'epochs_by_block', 'batch_size',
+                    'learning_rate', 'assets_sha256', 'teacher_manifest_sha256', 'max_blocks'):
+            if previous[key] != protocol[key]:
+                raise ValueError(f'Base resume configuration differs: {key}')
+    c.write(root / 'configuration.json', protocol)
+    c.write(root / 'assets.json', assets)
+    observations = c.runtime.observations(assets, old)
+    c.write(root / 'provenance.json', {split: [row for _, row in values]
+                                     for split, values in observations.items()})
+    c.emit(root, 'capture_inputs', train_count=320, validation_count=640)
+    model, initial = candidate.capture(assets, observations, root, legacy, old)
+    c.write(root / 'batching.json', batching.install_attention(model))
+    layers = model.language_model.model.layers
+    original_inputs = {split: list(values) for split, values in initial.items()}
+    teacher_inputs = {split: list(values) for split, values in initial.items()}
+    student_inputs = {split: list(values) for split, values in initial.items()}
+    del initial, observations
+    factory = c.runtime.teacher_factory()
+    factory.verify_original(layers)
+    completed = []
+    started = time.time()
+    for index, original in enumerate(layers):
+        if index >= args.max_blocks:
+            break
+        directory = root / 'blocks' / f'{index:02d}'
+        directory.mkdir(parents=True, exist_ok=True)
+        block_epochs = c.EPOCHS[index]
+        begin_block = time.time()
+        c.emit(root, 'block_start', block=index + 1, epochs=block_epochs, stage='lwc')
+        original.eval().requires_grad_(False).cuda()
+        reference = {split: c.forward_outputs(original, inputs, old)
+                     for split, inputs in original_inputs.items()}
+        original.cpu()
+        teacher = c.build_teacher_block(original, index, factory)
+        target = {split: c.forward_outputs(teacher, inputs, old)
+                  for split, inputs in teacher_inputs.items()}
+        del teacher
+        checkpoint = directory / 'checkpoint.pt.gz'
+        if (directory / 'complete.json').exists():
+            saved = c.load_records(root, index)
+            exported = c.runtime.build_block(original, saved, stage='exported')
+            materialize(exported)
+            outputs = {split: c.forward_outputs(exported, inputs, old)
+                       for split, inputs in student_inputs.items()}
+            report = c.read(directory / 'report.json')
+            checkpoint.unlink(missing_ok=True)
+            del saved, exported
+        else:
+            block = build_base_block(original, index)
+            named = c.parameters(block)
+            optimizer = torch.optim.AdamW(named.values(), lr=args.learning_rate, weight_decay=0)
+            best, best_mse, best_epoch = None, float('inf'), 0
+            updates, first_epoch, update_seconds = 0, 0, 0.
+            history = []
+            if checkpoint.exists():
+                state = c.load_training(checkpoint)
+                if state['block'] != index:
+                    raise ValueError('Base checkpoint belongs to another block')
+                c.runtime.restore(block, state['current'])
+                optimizer.load_state_dict(state['optimizer'])
+                best, best_mse, best_epoch = state['best'], state['best_mse'], state['best_epoch']
+                updates, history = state['updates'], state['history']
+                first_epoch, update_seconds = state['epoch'] + 1, state['update_seconds']
+                trim_updates(directory / 'updates.jsonl', updates)
+                c.emit(root, 'block_resumed', block=index + 1, epoch=first_epoch, update=updates)
+                del state
+            torch.cuda.reset_peak_memory_stats()
+            for epoch in range(first_epoch, block_epochs + 1):
+                losses = []
+                if epoch:
+                    for batch_index, sample in enumerate(range(0, len(student_inputs['train']), args.batch_size)):
+                        tick = time.perf_counter()
+                        records = student_inputs['train'][sample:sample + args.batch_size]
+                        wanted = target['train'][sample:sample + args.batch_size]
+                        optimizer.zero_grad(set_to_none=True)
+                        output, batch = batching.forward_block_batch(block, records, old)
+                        loss = batching.masked_mse_batch(output, wanted, records, old)
+                        if not bool(torch.isfinite(loss)):
+                            raise FloatingPointError('Nonfinite base training loss')
+                        loss.backward()
+                        active = list(named.values())
+                        if any(p.grad is None or not bool(torch.isfinite(p.grad).all()) for p in active):
+                            raise FloatingPointError('Missing or nonfinite base clipping gradients')
+                        norm = torch.nn.utils.clip_grad_norm_(active, 1., error_if_nonfinite=True)
+                        optimizer.step()
+                        updates += 1
+                        value = float(loss.detach())
+                        losses.append((value, len(records)))
+                        seconds = time.perf_counter() - tick
+                        update_seconds += seconds
+                        row = dict(epoch=epoch, sample=sample, sample_end_exclusive=sample + len(records),
+                            batch_index=batch_index, batch_size=len(records), update=updates, loss=value,
+                            grad_norm=float(norm), seconds=seconds, trainable='per_group_lwc_bounds')
+                        with (directory / 'updates.jsonl').open('a') as stream:
+                            stream.write(json.dumps(row, allow_nan=False) + '\n')
+                        if batch_index % 20 == 0:
+                            c.emit(root, 'training', block=index + 1, **row)
+                        del output, batch, loss, active, records, wanted
+                row = dict(epoch=epoch, training_mse=(sum(value * count for value, count in losses) /
+                    sum(count for _, count in losses)) if losses else None,
+                    observations=sum(count for _, count in losses), optimizer_updates=len(losses))
+                if epoch == 0 or epoch % 2 == 0 or epoch == block_epochs:
+                    materialize(block)
+                    row['development'], _ = candidate.score(block, student_inputs['validation'],
+                                                            target['validation'], old)
+                    release(block)
+                    value = row['development']['mse']['mean']
+                    if value < best_mse:
+                        best, best_mse, best_epoch = c.snapshot(block), value, epoch
+                history.append(row)
+                c.save_training(checkpoint, dict(block=index, epoch=epoch, current=c.snapshot(block),
+                    best=best, best_mse=best_mse, best_epoch=best_epoch, optimizer=optimizer.state_dict(),
+                    updates=updates, update_seconds=update_seconds, history=history))
+                c.write(directory / 'epochs.json', history)
+                c.emit(root, 'epoch_complete', block=index + 1, epoch=epoch,
+                       best_epoch=best_epoch, development_mse=best_mse)
+            last_summary = {name: dict(norm=float(p.detach().float().norm()),
+                                       finite=bool(torch.isfinite(p).all())) for name, p in named.items()}
+            c.runtime.restore(block, best)
+            saved = c.records(block)
+            for name in c.PROJECTIONS:
+                q.verify_export(block.get_submodule(name), saved[name])
+            torch.save(dict(format='nested_block_v1', block=index, projections=saved), directory / 'packed.pt')
+            loaded = torch.load(directory / 'packed.pt', map_location='cpu', weights_only=True)['projections']
+            exported = c.runtime.build_block(original, loaded, stage='exported')
+            materialize(exported)
+            materialize(block)
+            outputs = {}
+            with torch.no_grad():
+                for split, inputs in student_inputs.items():
+                    outputs[split] = []
+                    for sample, record in enumerate(inputs):
+                        actual = old.block_forward(exported, record, 'cuda')
+                        if split == 'validation' or sample < 10:
+                            expected = old.block_forward(block, record, 'cuda')
+                            if not torch.equal(actual, expected):
+                                raise AssertionError('Selected base/export block outputs differ')
+                        outputs[split].append(actual.detach().cpu().clone())
+            c.save_training(directory / 'training.pt.gz', dict(selected=best, selected_epoch=best_epoch,
+                last_summary=last_summary, trainable='per_group_lwc_bounds', lora=False,
+                initialization='original_BF16_weights_clip_logits_4', batch_size=args.batch_size))
+            report = dict(block=index + 1, stage='lwc', kind='single', teacher_kind='w4a4',
+                trainable='per_group_lwc_bounds', lora=False, batch_size=args.batch_size,
+                completed_epochs=block_epochs, updates=updates, selected_epoch=best_epoch,
+                seconds=time.time() - begin_block,
+                mean_update_seconds=update_seconds / updates if updates else None,
+                validation_target=c.compare_outputs(outputs['validation'], target['validation'],
+                    student_inputs['validation'], old, candidate),
+                validation_original=c.compare_outputs(outputs['validation'], reference['validation'],
+                    student_inputs['validation'], old, candidate),
+                all_validation_export_exact=True, all_projection_weights_and_codes_exact=True,
+                frozen_source_and_teacher=True, initialization='original_BF16_weights_clip_logits_4',
+                peak_training_allocated_bytes=torch.cuda.max_memory_allocated(),
+                peak_training_reserved_bytes=torch.cuda.max_memory_reserved(),
+                packed_bytes=(directory / 'packed.pt').stat().st_size,
+                training_state_bytes=(directory / 'training.pt.gz').stat().st_size)
+            c.write(directory / 'report.json', report)
+            c.write(directory / 'complete.json', dict(complete=True, block=index,
+                packed_sha256=c.digest(directory / 'packed.pt')))
+            checkpoint.unlink(missing_ok=True)
+            del block, exported, optimizer, named, best, saved, loaded, actual, expected
+        completed.append(report)
+        for split in student_inputs:
+            student_inputs[split] = c.advance(student_inputs[split], outputs[split], old)
+            original_inputs[split] = c.advance(original_inputs[split], reference[split], old)
+            teacher_inputs[split] = c.advance(teacher_inputs[split], target[split], old)
+        c.emit(root, 'block_complete', block=index + 1, seconds=time.time() - begin_block,
+               selected_epoch=report['selected_epoch'])
+        del reference, target, outputs
+        gc.collect()
+        torch.cuda.empty_cache()
+    total_updates = sum(row['updates'] for row in completed)
+    weighted_seconds = sum(row['updates'] * row['mean_update_seconds'] for row in completed)
+    c.write(root / 'summary.json', dict(complete=len(completed) == 32, stage='lwc', kind='single',
+        lora=False, trainable='per_group_lwc_bounds', batch_size=args.batch_size,
+        train_count=320, validation_count=640, blocks=len(completed), results=completed,
+        seconds=time.time() - started, total_updates=total_updates,
+        mean_update_seconds=weighted_seconds / total_updates if total_updates else None,
+        all_export_checks_exact=True, initialization='original_BF16_weights_clip_logits_4',
+        frozen_w4_teacher=str(args.teacher)))
+    c.emit(root, 'training_complete', blocks=len(completed), seconds=time.time() - started)
+
+
+if __name__ == '__main__':
+    main()

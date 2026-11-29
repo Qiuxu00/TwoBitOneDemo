@@ -1,0 +1,22 @@
+{
+  "recipe": "teacher",
+  "source_run": "w2a4_four_suites_teacher_20261028",
+  "train_observations": 320,
+  "development_observations": 640,
+  "seed": 7,
+  "batch_size": 1,
+  "weight_bits": 4,
+  "activation_bits": 4,
+  "weight_group_size": 64,
+  "activation_group_size": 64,
+  "rotation": false,
+  "trainable": ["weight_clip_logits", "activation_clip_logits"],
+  "clip_initial": 0.99,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "gradient_clip": 1,
+  "epochs_by_block": [10, 10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 10, 10],
+  "updates": 39680,
+  "target": "original_BF16_own_prefix",
+  "student_prefix": "own_selected_quantized_prefix"
+}

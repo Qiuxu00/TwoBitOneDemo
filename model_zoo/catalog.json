@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "model_id": "oft-libero-1280",
+      "status": "prepared_local_not_hosted",
+      "manifest": "oft-libero-1280.manifest.json",
+      "model_card": "oft-libero-1280.md",
+      "stage_observations": [
+        1280,
+        320,
+        320
+      ],
+      "rank": 8,
+      "lora_batch_size": 1,
+      "historical_successes": 518,
+      "historical_episodes": 600,
+      "download_url": null
+    },
+    {
+      "model_id": "oft-libero-320",
+      "status": "hosted_private_github_release",
+      "manifest": "oft-libero-320.manifest.json",
+      "download_url": null,
+      "model_card": "oft-libero-320.md",
+      "stage_observations": [
+        320,
+        320,
+        320
+      ],
+      "rank": 32,
+      "alpha": 16,
+      "lora_batch_size": 4,
+      "selected_global_epoch": 5,
+      "historical_successes": 448,
+      "historical_episodes": 600,
+      "release_url": "https://github.com/Qiuxu00/TwoBitOneDemo/releases/tag/weights-320-v1"
+    },
+    {
+      "model_id": "oft-libero-640",
+      "status": "prepared_local_not_hosted",
+      "manifest": "oft-libero-640.manifest.json",
+      "download_url": null,
+      "model_card": "oft-libero-640.md",
+      "stage_observations": [
+        640,
+        640,
+        640
+      ],
+      "rank": 32,
+      "alpha": 16,
+      "lora_batch_size": 4,
+      "selected_global_epoch": 4,
+      "historical_successes": 474,
+      "historical_episodes": 600
+    }
+  ]
+}

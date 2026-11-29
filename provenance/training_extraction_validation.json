@@ -1,0 +1,249 @@
+{
+  "checks": [
+    {
+      "path": "src/w2a4_vla/training/main320/base_train.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "materialize",
+        "release",
+        "build_base_block",
+        "trim_updates",
+        "main"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/main320/block_train.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "_materialize",
+        "_release",
+        "_trim_updates",
+        "main"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/main320/global_train.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "atomic_torch",
+        "cpu_tree",
+        "append",
+        "capture_inputs",
+        "load_action_path",
+        "action_features",
+        "continuous_actions",
+        "prepare_targets",
+        "execution_mode",
+        "weight_without_row_checkpoint",
+        "set_weight_row_checkpoint",
+        "build_student",
+        "forward_full",
+        "prediction",
+        "prediction_batch",
+        "mse_batch",
+        "mse",
+        "score",
+        "trim_log",
+        "main"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/main320/batching.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "attention_layout",
+        "_FunctionalProxy",
+        "_NamespaceProxy",
+        "install_attention",
+        "_common_value",
+        "collate_records",
+        "apply_block",
+        "forward_block_batch",
+        "masked_mse_batch",
+        "action_features_batch"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/main320/joint_action_path.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "_compile_adapted",
+        "_Helper",
+        "_Regression",
+        "_Prediction",
+        "ContinuousActionPath",
+        "build_action_path"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/main320/verify_global_no_row.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "compare_tensor",
+        "compare_values",
+        "clear_gradients",
+        "reserve_optimizer_moments",
+        "full_batch_probe",
+        "main"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/scale640/base_train.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "materialize",
+        "release",
+        "build_base_block",
+        "trim_updates",
+        "main"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/scale640/block_train.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "_materialize",
+        "_release",
+        "_trim_updates",
+        "main"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/scale640/global_train.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "atomic_torch",
+        "cpu_tree",
+        "append",
+        "capture_inputs",
+        "load_action_path",
+        "action_features",
+        "continuous_actions",
+        "prepare_targets",
+        "execution_mode",
+        "weight_without_row_checkpoint",
+        "set_weight_row_checkpoint",
+        "build_student",
+        "forward_full",
+        "prediction",
+        "prediction_batch",
+        "mse_batch",
+        "mse",
+        "score",
+        "trim_log",
+        "main"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/scale640/batching.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "attention_layout",
+        "_FunctionalProxy",
+        "_NamespaceProxy",
+        "install_attention",
+        "_common_value",
+        "collate_records",
+        "apply_block",
+        "forward_block_batch",
+        "masked_mse_batch",
+        "action_features_batch"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/scale640/joint_action_path.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "_compile_adapted",
+        "_Helper",
+        "_Regression",
+        "_Prediction",
+        "ContinuousActionPath",
+        "build_action_path"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/scale640/verify_global_no_row.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "compare_tensor",
+        "compare_values",
+        "clear_gradients",
+        "reserve_optimizer_moments",
+        "full_batch_probe",
+        "main"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/quantization/core.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "round_ste",
+        "pack",
+        "unpack",
+        "activation",
+        "lwc_components",
+        "record_metadata",
+        "LWCLinear",
+        "AdaptedLinear",
+        "ExportedLinear",
+        "teacher_grid",
+        "verify_export"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/quantization/grouped_quantizer.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "round_ste",
+        "fixed_hadamard",
+        "_group_size",
+        "_affine_quantize",
+        "quantize_activation",
+        "pack_2bit",
+        "unpack_2bit",
+        "pack_codes",
+        "unpack_codes",
+        "GroupedQuantLinear",
+        "ExportedGroupedQuantLinear"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/quantization/lowrank_quantizer.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "affine_quantize_fixed_reference",
+        "LowRankGroupedQuantLinear",
+        "FP32StateAdam"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/quantization/group_scale_quantizer.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "GroupScaleLowRankQuantLinear"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/models/grouped_teacher.py",
+      "numerical_definition_AST_equal_except_imports": true,
+      "definitions": [
+        "tree_digest",
+        "parameter_state",
+        "restore_parameters",
+        "make_trainable",
+        "export_records",
+        "frozen_from_records",
+        "read_checkpoint",
+        "rebuild_records",
+        "GroupedTeacher"
+      ]
+    },
+    {
+      "path": "src/w2a4_vla/training/teacher_train.py",
+      "training_loop_AST_equal": true
+    }
+  ],
+  "all_passed": true,
+  "scope": "Static comparison against the local executed source, excluding imports. Not a full model retraining claim."
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-21",
+  "perspective": "First-time user and open-source research project reviewer",
+  "scope": "Follow-up source and documentation review of five previously reported findings",
+  "result": "All five original findings are closed within the reviewed scope",
+  "findings": [
+    {
+      "id": "CR-01",
+      "original_severity": "P1",
+      "original_issue": "Fresh training outputs lacked a documented way to supply shared tensors and auxiliary files for an inference bundle",
+      "status": "closed",
+      "fix_locations": [
+        "scripts/export_checkpoint.py:13",
+        "src/w2a4_vla/artifacts.py:183",
+        "docs/checkpoints.md:57",
+        "tests/test_artifacts.py:81"
+      ],
+      "verification": "The CLI passes --template to the exporter. The exporter verifies the template and copies shared tensors, checkpoint auxiliary files including download_manifest.json, and licenses. It creates a new model identity without copying the old model card or historical result. The documented source outputs/main320/global matches the Stage III output in docs/reproduce.md:104. The regression test covers component reuse and exclusion of historical results; this follow-up inspected that test without executing its filesystem fixture."
+    },
+    {
+      "id": "CR-02",
+      "original_severity": "P1",
+      "original_issue": "Following installation before checkpoint preparation made --fetch-oft fail on the already cloned OFT checkout",
+      "status": "closed",
+      "fix_locations": [
+        "scripts/prepare_model.py:35",
+        "scripts/prepare_model.py:60"
+      ],
+      "verification": "Fetching now occurs only when the destination does not exist. Both downloaded and existing source trees pass through verify_pinned_oft_sources before assets are written. The install.md clone and checkpoints.md --fetch-oft commands are consequently compatible. No fetch or full checkpoint load was performed during this follow-up."
+    },
+    {
+      "id": "CR-03",
+      "original_severity": "P2",
+      "original_issue": "Three CUDA runtime tests were unmarked, invalidating the documented CPU and CUDA test selectors",
+      "status": "closed",
+      "fix_locations": [
+        "tests/test_runtime.py:49",
+        "tests/test_runtime.py:64",
+        "tests/test_runtime.py:96"
+      ],
+      "verification": "Read-only pytest collection with -m cuda selects exactly the three CUDA tests. Collection with -m 'not cuda and not integration' selects exactly the other three runtime tests. Both collection commands exited successfully; no GPU tests executed."
+    },
+    {
+      "id": "CR-04",
+      "original_severity": "P2",
+      "original_issue": "Matrix mode did not enable vision graphs but evaluation metadata and documentation implied that it did",
+      "status": "closed",
+      "fix_locations": [
+        "src/w2a4_vla/evaluation/runner.py:60",
+        "scripts/benchmark.py:72",
+        "docs/evaluation.md:76",
+        "docs/evaluation.md:79"
+      ],
+      "verification": "Evaluation and benchmark records now set vision_graph only when mode is not matrix and --no-vision-graph is absent. This agrees with load_policy's actual controller selection. The documentation explicitly states that matrix runs without vision graphs and that packed/cached enable them by default."
+    },
+    {
+      "id": "CR-05",
+      "original_severity": "P2",
+      "original_issue": "The main one-demonstration-per-task claim did not immediately disclose the separate data used for checkpoint selection",
+      "status": "closed",
+      "fix_locations": [
+        "README.md:21",
+        "docs/reproduce.md:35",
+        "docs/reproduce.md:39"
+      ],
+      "verification": "The README now qualifies the budget as one training demonstration per task and states that checkpoint selection uses 640 development observations from two additional demonstrations per task. This agrees with the detailed reproduction protocol."
+    }
+  ],
+  "checks_performed": [
+    "Read the changed exporter, model preparation, runtime metadata, tests, and documentation",
+    "Compared documented Stage III and export paths",
+    "Collected runtime tests with the CUDA selector and its CPU complement without running them"
+  ],
+  "checks_not_performed": [
+    "Full-model loading or GPU execution",
+    "Full training or 600-episode evaluation",
+    "Network downloads",
+    "Re-running the parent's reported full test, lint, and release-check results"
+  ],
+  "artifacts_written": [
+    "provenance/cold_review.json"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "model_id": "moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
+  "model_revision": "638918f3d1c2e43a39a8a20772bdb8b91835e4b7",
+  "checkpoint": "../../../release_assets/weights/oft-libero-1280/checkpoint",
+  "checkpoint_manifest": "../../../release_assets/weights/oft-libero-1280/checkpoint/download_manifest.json",
+  "oft_repo": "/path/to/openvla-oft",
+  "custom_llama_path": "/path/to/custom_modeling_llama.py"
+}

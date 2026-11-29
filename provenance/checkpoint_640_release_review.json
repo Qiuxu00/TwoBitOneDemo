@@ -1,0 +1,31 @@
+{
+  "review_date": "2026-11-21",
+  "model_id": "oft-libero-640",
+  "scope": "Independent read-only checkpoint identity and release metadata review",
+  "result": "passed",
+  "identity": {
+    "stage_observations": [640, 640, 640],
+    "rank": 32,
+    "alpha": 16,
+    "batch_size": 4,
+    "selected_global_epoch": 4,
+    "historical_successes": 474,
+    "historical_episodes": 600,
+    "unique_complete_episodes": 600,
+    "source_summary_sha256": "13640d31a40179cb8eb2f5bbe69bb137163169d946eeef1770d18c389b348c60",
+    "source_evaluation_sha256": "65075d4665d5205a03670c0a568895f3d9833627fcbc4f6e286f728a48809dff"
+  },
+  "checks": {
+    "all_32_source_blocks_match_archived_hashes": true,
+    "configuration_and_evaluation_match_selected_checkpoint": true,
+    "public_and_bundle_model_cards_identical": true,
+    "public_and_bundle_manifests_identical": true,
+    "public_and_bundle_runtime_reports_identical": true,
+    "runtime_report_bound_to_all_32_weight_hashes": true,
+    "public_status_matches_available_artifacts": true,
+    "manifest_payload_files": 91
+  },
+  "runtime_validation_record": "runtime_validation_640.json",
+  "publication_status": "prepared_local_not_hosted",
+  "pending_checkpoint": "oft-libero-320"
+}

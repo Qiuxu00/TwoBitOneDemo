@@ -1,0 +1,127 @@
+{
+  "model_id": "oft-libero-640",
+  "validation_source_index": 600,
+  "suite": "libero_spatial",
+  "samples_sha256": "799b396737c2a87c57dc221783140598280ffd9e8f1c464cb852fd6ef5ba63eb",
+  "observation_json_sha256": "44dbd31f9356bad4d7500d3f7bec1da1510affec116cdfde2fe0bb2e527471a7",
+  "action_shape": [
+    8,
+    7
+  ],
+  "reference_packed_eager_graph_equal": true,
+  "max_abs_error": 0.0,
+  "actions": [
+    [
+      0.3080285805086579,
+      0.034321824133069945,
+      0.08998195465617953,
+      -0.006219172063257797,
+      0.024705640312935845,
+      -0.001722234116871335,
+      1.0
+    ],
+    [
+      0.4296496922119458,
+      0.07748893934103229,
+      0.12239031484302476,
+      -0.005111253119119266,
+      0.023581895900417482,
+      0.003917414460968077,
+      1.0
+    ],
+    [
+      0.5989331314746306,
+      0.14055046416657724,
+      0.1506905730343544,
+      -0.004467114198108482,
+      0.02170898854622022,
+      0.00423968009398748,
+      1.0
+    ],
+    [
+      0.7337024714701658,
+      0.27981133148965565,
+      0.18355538899847912,
+      -0.010109771146162863,
+      0.018150464573245373,
+      0.011651789653433553,
+      1.0078125
+    ],
+    [
+      0.8257400695158973,
+      0.36839775922077833,
+      0.17260045034377103,
+      -0.014026135785908361,
+      0.012531742510653532,
+      0.015841242882685708,
+      1.015625
+    ],
+    [
+      0.8816200397579487,
+      0.4089373108943428,
+      0.13699689971596918,
+      -0.015314413627929915,
+      0.011595288833554901,
+      0.014874445983627499,
+      1.0
+    ],
+    [
+      0.9079164963424432,
+      0.4224504947855312,
+      0.11189183196559593,
+      -0.012531733489163366,
+      0.016464847954467843,
+      0.010040461488336594,
+      1.0
+    ],
+    [
+      0.9210647246346907,
+      0.42845635429272577,
+      0.13517107660685102,
+      -0.011758766783950436,
+      0.021147116339961025,
+      0.005206476993045661,
+      1.0
+    ]
+  ],
+  "capture_count": 1,
+  "replay_count": 3,
+  "torch": "2.10.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "peak_allocated_bytes": 5039113728,
+  "validation_scope": "One real observation; no training or full closed-loop evaluation",
+  "packed_block_sha256": {
+    "blocks/00/packed.pt": "314526aa9805063beeb03be5c768641603c0fb4f0b949178707953c00713c419",
+    "blocks/01/packed.pt": "ea8d852a4c2124f4e86fc7a9e67a5c0c006938de39c0003b396db73e7c454cd0",
+    "blocks/02/packed.pt": "9e2c727f3fe7fc14b9b44e8ce1ffc81d012c8cf1ae505fe7877ca10d04a32b2e",
+    "blocks/03/packed.pt": "1256c755e2b541bbe650237b43c80ae13f509c12cc0dcbe46932cd403726d162",
+    "blocks/04/packed.pt": "c77c61148eedd5cc3b6b036959ea2da57dd7c88cc58516f8d7682acaa66cfab3",
+    "blocks/05/packed.pt": "c89b2a884f7a90fbc137412a812d8551b4dc825b1f72a3d586c5d929afa22db0",
+    "blocks/06/packed.pt": "fc9485b306543614bb9c7bc5d6a159d22f598922a4865c62d1f2ceacceae11d9",
+    "blocks/07/packed.pt": "404d2e2deac169faca815918fec0585725b94b52ea27e6d4aa79123b99dac8b7",
+    "blocks/08/packed.pt": "7748fe9d318e46fbddead07b1788596e86c47b5ec918f2e2595dc225273e2bc2",
+    "blocks/09/packed.pt": "1921448f45f39b1ad35f6590ef3b9618d5e382a7ef7feca541a4172d43d5a10e",
+    "blocks/10/packed.pt": "015592f6233a19dc98b83297280d36a5ba2e89417fdbc5b10c7d14ce78a54f03",
+    "blocks/11/packed.pt": "35ce12bfb15c3d822fe3a99ec4ecb9697aa54e39912feb5f1f4a6251b1908c4f",
+    "blocks/12/packed.pt": "708a9045981d10e329c21204aae8eb9bae48cdd762b25c30a5b84294ca3c10e2",
+    "blocks/13/packed.pt": "d8ab3fd5c16f61ac5425138c5e797def57b8ecae54ffdf2b5f9dc99cf1217385",
+    "blocks/14/packed.pt": "61a2a4edf8b54f150a750f979ae44c93ab4397caa8a23fea5a911d736dabbdc2",
+    "blocks/15/packed.pt": "fb696d4d99f18eae57940cd440871011eea7d72425a1d60d891155883c83618c",
+    "blocks/16/packed.pt": "02b32f3858f025542c7ec222d80d4475423299f9297e5d7631f3285509dffd22",
+    "blocks/17/packed.pt": "a3e759fb7340197140656dcda4c1a5777d7c69ee73a38bd336687f76e8b1eeea",
+    "blocks/18/packed.pt": "9e1bfc5e533f59f8d45bbd09f8d3b2fc773b182acb6e3d11b6274afd7206bc14",
+    "blocks/19/packed.pt": "dc4d81e5f166a472587870be729a3909480d37e56272ce740d78252dfe7f00a1",
+    "blocks/20/packed.pt": "e9974aba0054473ee9fa11b420dace101efbf8dcdb29bc7774fd89179a478305",
+    "blocks/21/packed.pt": "ddd7cb0cea00a2ee0aa2dbca6ab0f90879be8d59b4e4aedf86c9fa167141d3f6",
+    "blocks/22/packed.pt": "eeb1a24785746fccf361e5e7df13883d60e89f13251b84a962f4c9447914a706",
+    "blocks/23/packed.pt": "0efd6a6d3f783d2b89f7cc459317c5b5608f7eddb33c93d9412de18dfb004009",
+    "blocks/24/packed.pt": "68da595b1bd05e973d5353851fc788f3cfefd79241f5f51c5fa3af927a8d0ace",
+    "blocks/25/packed.pt": "e6753e11f50f078d4498afc2e0fb1fecf2854857f3d69e185ffaa5f537899a1a",
+    "blocks/26/packed.pt": "64d570b41eb4c7a010a9cfdf612bdd454b8639482714685059ddbfe15c77b59b",
+    "blocks/27/packed.pt": "f6d31e9836bb97a1fa4bc397d38be39d326a68fe25b6a093c9774d1c1bbef7ed",
+    "blocks/28/packed.pt": "4af4c2ed07189526f76b6ed75b1d64e4b65557294ec8da096cc4675f75b2f396",
+    "blocks/29/packed.pt": "e6275d0bdcb42d9a8d51c6ba98c6f89cd7046f6a18bba72c077d843d9fd8d052",
+    "blocks/30/packed.pt": "74bf3e8607c265b65d5f9ed647649d56029e16ab393ca24f2c05020aa3101100",
+    "blocks/31/packed.pt": "5ba5a740a2b937257d25aab9b6460d72be799031cfba387045e7172b29c29b29"
+  }
+}

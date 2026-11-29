@@ -1,0 +1,10 @@
+{
+  "model_id": "oft-libero-1280",
+  "blocks": 32,
+  "packed_projections": 224,
+  "shared_model_tensors": 758,
+  "shared_key_coverage_exact": true,
+  "action_head_and_proprio_present": true,
+  "packed_code_shapes_valid": true,
+  "checked_with": "torch.load(weights_only=True, mmap=True)"
+}

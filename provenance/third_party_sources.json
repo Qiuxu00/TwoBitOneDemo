@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-21",
+  "project": "TwoBitOneDemo",
+  "path_base": "repository root",
+  "scope": "Included third-party source, retained upstream license texts, and separately distributed model-artifact lineage. External dependency source trees are not vendored.",
+  "verification_notes": [
+    "The included attention source was compared with the pinned official upstream Git blob and is byte-identical. Its copyright and Apache license header are preserved.",
+    "Local SHA256 and byte counts below describe the distributed files. License copies may normalize the final newline; byte identity to upstream is asserted only for the included attention source.",
+    "When the retrieved license used a named branch rather than a commit, upstream_git_blob and immutable_blob_url preserve the exact retrieved content identity.",
+    "This inventory is a targeted release audit, not an exhaustive proof of the pre-2026 provenance of all internal experimental code. The training source extraction is tracked separately in training_source_manifest.json."
+  ],
+  "included_source": [
+    {
+      "path": "third_party/transformers-openvla-oft/custom_modeling_llama.py",
+      "upstream_repository": "https://github.com/moojink/transformers-openvla-oft",
+      "upstream_revision": "bc339d9ad707454c0c115970db43c260067c61ab",
+      "upstream_path": "src/transformers/models/llama/modeling_llama.py",
+      "upstream_url": "https://github.com/moojink/transformers-openvla-oft/blob/bc339d9ad707454c0c115970db43c260067c61ab/src/transformers/models/llama/modeling_llama.py",
+      "upstream_git_blob": "ae67714b06c6b60e9a5f6f6542534d2d05f11c36",
+      "sha256": "3aac24cec583a6ef5f60b6ec634a8bd3c8377784c5c63c8cc14cb6790554c52e",
+      "size_bytes": 75897,
+      "license": "Apache-2.0",
+      "license_file": "licenses/TRANSFORMERS_LICENSE.txt",
+      "copyright": "Copyright 2022 EleutherAI and the HuggingFace Inc. team. All rights reserved.",
+      "changes": "File name and directory only; contents are byte-identical.",
+      "upstream_notice": "No root NOTICE file was present in the pinned fork. File-header attribution to GPT-NeoX and OPT is preserved."
+    }
+  ],
+  "license_files": [
+    {
+      "path": "licenses/APACHE-2.0.txt",
+      "license": "Apache-2.0",
+      "upstream_url": "https://github.com/cair-vinuni/FoldQuantVLA/blob/7d98edd705c33ef994b3caf8c2c93d28da78413a/LICENSE",
+      "upstream_revision": "7d98edd705c33ef994b3caf8c2c93d28da78413a",
+      "upstream_git_blob": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "immutable_blob_url": "https://api.github.com/repos/cair-vinuni/FoldQuantVLA/git/blobs/f49a4e16e68b128803cc2dcea614603632b04eac",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size_bytes": 11357,
+      "scope": "Standard Apache License 2.0 text used for DINOv2 and SigLIP model components. Retrieval of the standard license text from this repository does not indicate that FoldQuant implementation code is included."
+    },
+    {
+      "path": "licenses/LLAMA2_ACCEPTABLE_USE_POLICY.md",
+      "license": "Llama-2",
+      "upstream_url": "https://github.com/meta-llama/llama/blob/llama_v2/USE_POLICY.md",
+      "upstream_git_blob": "abbcc199b2d1e4feb5d7e40c0bd67e1b0ce29e97",
+      "immutable_blob_url": "https://api.github.com/repos/meta-llama/llama/git/blobs/abbcc199b2d1e4feb5d7e40c0bd67e1b0ce29e97",
+      "sha256": "7c23fb36d80141c4ab8cdbb61ee4790102ebd2bf7aeff414453177d4f2110e5d",
+      "size_bytes": 4766,
+      "scope": "Applies with the Llama 2 license to the Llama-derived model materials; not to original MIT project code."
+    },
+    {
+      "path": "licenses/LLAMA2_COMMUNITY_LICENSE.txt",
+      "license": "Llama-2",
+      "upstream_url": "https://github.com/meta-llama/llama/blob/llama_v2/LICENSE",
+      "upstream_git_blob": "28c98e84dac7bd636ece3be71bdb680533d1494b",
+      "immutable_blob_url": "https://api.github.com/repos/meta-llama/llama/git/blobs/28c98e84dac7bd636ece3be71bdb680533d1494b",
+      "sha256": "f28d05612fee8ef09283d4e755c468080b13d1cd92c9ae1aa52c84b075799e23",
+      "size_bytes": 7023,
+      "scope": "Applies to the Llama-derived model materials; not to original MIT project code."
+    },
+    {
+      "path": "licenses/LLAMA2_NOTICE.txt",
+      "license": "Llama-2",
+      "upstream_url": "https://github.com/meta-llama/llama/blob/llama_v2/LICENSE",
+      "upstream_git_blob": "28c98e84dac7bd636ece3be71bdb680533d1494b",
+      "immutable_blob_url": "https://api.github.com/repos/meta-llama/llama/git/blobs/28c98e84dac7bd636ece3be71bdb680533d1494b",
+      "sha256": "a8289f73f0ed7772a5feeb0693894cc7e0c99f1cb7cc0b1a81d336f8864d1b9b",
+      "size_bytes": 113,
+      "scope": "Required attribution sentence transcribed from the Llama 2 Community License, paragraph 1.b.iii."
+    },
+    {
+      "path": "licenses/OPENVLA_MIT.txt",
+      "license": "MIT",
+      "upstream_url": "https://github.com/openvla/openvla/blob/main/LICENSE",
+      "upstream_git_blob": "04f26a7d0bfdeb89ce54681c695a40df21aa6d96",
+      "immutable_blob_url": "https://api.github.com/repos/openvla/openvla/git/blobs/04f26a7d0bfdeb89ce54681c695a40df21aa6d96",
+      "sha256": "c4ee2ba5958af03d74b1d3dfa174e3749171d689fb4c23cc170749c05ae3eeb5",
+      "size_bytes": 1105,
+      "scope": "Original OpenVLA code notice retained for upstream lineage; it does not relicense Llama-derived model weights."
+    },
+    {
+      "path": "licenses/OPENVLA_OFT_MIT.txt",
+      "license": "MIT",
+      "upstream_url": "https://github.com/moojink/openvla-oft/blob/e4287e94541f459edc4feabc4e181f537cd569a8/LICENSE",
+      "upstream_revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "sha256": "53f449ef3886b1ccd71039d9a75a9f503fda1a6912e4095d1d72e2ac7b8767bd",
+      "size_bytes": 1096,
+      "scope": "Applies to separately installed OpenVLA-OFT code dynamically loaded by the integration."
+    },
+    {
+      "path": "licenses/TRANSFORMERS_LICENSE.txt",
+      "license": "Apache-2.0",
+      "upstream_url": "https://github.com/moojink/transformers-openvla-oft/blob/bc339d9ad707454c0c115970db43c260067c61ab/LICENSE",
+      "upstream_revision": "bc339d9ad707454c0c115970db43c260067c61ab",
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+      "size_bytes": 11418,
+      "scope": "Applies to the single included custom_modeling_llama.py source file, whose original file header is retained."
+    }
+  ],
+  "external_source_integrations": [
+    {
+      "repository": "https://github.com/moojink/openvla-oft",
+      "revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "license": "MIT",
+      "license_file": "licenses/OPENVLA_OFT_MIT.txt",
+      "source_vendored": false,
+      "usage": "The model loader, training action path, and LIBERO episode adapter read selected definitions from the separately installed checkout. Runtime source selection and hash checking are implemented by the adapters."
+    }
+  ],
+  "model_artifact_lineage": {
+    "artifact": "oft-libero-1280",
+    "source_repository": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
+    "source_revision": "638918f3d1c2e43a39a8a20772bdb8b91835e4b7",
+    "source_tree_url": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10/tree/638918f3d1c2e43a39a8a20772bdb8b91835e4b7",
+    "scope": "Quantized language weights, retained nonquantized tensors, tokenizer, configuration and statistics in the separately distributed model artifact. Actual contents and hashes are listed in its manifest.",
+    "components": [
+      {
+        "name": "Llama 2 7B",
+        "configuration_identifier": "meta-llama/Llama-2-7b-hf",
+        "license": "Llama-2",
+        "license_files": [
+          "licenses/LLAMA2_COMMUNITY_LICENSE.txt",
+          "licenses/LLAMA2_ACCEPTABLE_USE_POLICY.md",
+          "licenses/LLAMA2_NOTICE.txt"
+        ]
+      },
+      {
+        "name": "DINOv2",
+        "configuration_identifier": "vit_large_patch14_reg4_dinov2.lvd142m",
+        "license": "Apache-2.0",
+        "model_card": "https://huggingface.co/timm/vit_large_patch14_reg4_dinov2.lvd142m",
+        "upstream_project": "https://github.com/facebookresearch/dinov2",
+        "license_file": "licenses/APACHE-2.0.txt"
+      },
+      {
+        "name": "SigLIP",
+        "configuration_identifier": "vit_so400m_patch14_siglip_224",
+        "license": "Apache-2.0",
+        "model_card": "https://huggingface.co/timm/ViT-SO400M-14-SigLIP",
+        "upstream_project": "https://github.com/google-research/big_vision",
+        "license_file": "licenses/APACHE-2.0.txt"
+      }
+    ]
+  }
+}

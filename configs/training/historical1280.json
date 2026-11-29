@@ -1,0 +1,18 @@
+{
+  "recipe": "historical1280",
+  "executable_in_release": false,
+  "status": "historical_protocol_reference_only",
+  "reason": "This run changed stage-specific data counts, rank, batch size and optimization history. It is not the main320 recipe with a larger sample count.",
+  "base_train_observations": 1280,
+  "block_lora_train_observations": 320,
+  "global_train_observations": 320,
+  "development_observations": 640,
+  "batch_size": 1,
+  "rank": 8,
+  "alpha": 8,
+  "slide": 0,
+  "history": "U/V-only optimization followed by U/V/theta; not a fresh all-parameter schedule",
+  "reported_final_success_rate": 86.33,
+  "separate_base_success_rate": 87.83,
+  "do_not_confuse_base_with_final": true
+}

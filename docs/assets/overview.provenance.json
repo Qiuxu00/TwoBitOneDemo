@@ -1,0 +1,73 @@
+{
+  "figure": "overview",
+  "paper_reference": {
+    "document": "4871_file_Paper (1).pdf",
+    "page": 2,
+    "figure": 2
+  },
+  "authoritative_source": "流程图大改/fig3/fig3.drawio",
+  "editable_release_source": "source/overview.drawio",
+  "authoritative_source_sha256": "4e984a81b8b55138049aafc601dfbdbbbb5a837760a807e2a41fe4489a6e27eb",
+  "source_copied_byte_identical": true,
+  "source_geometry_labels_styles_and_embedded_images_modified": false,
+  "native_exporter": "draw.io Desktop CLI",
+  "export_options": [
+    "--crop",
+    "--border",
+    "4",
+    "--theme",
+    "light",
+    "--disable-update",
+    "--embed-svg-images",
+    "--embed-svg-fonts",
+    "false"
+  ],
+  "png_scale": 1.5,
+  "png_dimensions_px": [
+    2180,
+    1076
+  ],
+  "svg_viewbox": [
+    0,
+    0,
+    1456,
+    721
+  ],
+  "svg_byte_identical_to_author_paper_export": true,
+  "native_cell_count": 154,
+  "embedded_image_count": 2,
+  "font_family": "Times New Roman",
+  "native_pdf_fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPSMT"
+  ],
+  "semantic_palette": {
+    "trainable": "#FFEFCB",
+    "frozen": "#E6E0EC",
+    "forward": "#000000",
+    "backward_dashed": "#C00000",
+    "blockwise_training": "#40662A",
+    "same_observation": "#C58B12"
+  },
+  "visual_review": {
+    "reviewed": true,
+    "reference": "tmp/open_source_20261121/paper_style/page-2.png",
+    "rendered_png": "open_source_release/docs/assets/overview.png",
+    "result": "Author framework, three stage regions, teacher/student interactions, shared observation path, forward/backward arrows, all labels and legend are retained. No observed unintended cropping or overlap."
+  },
+  "created_at_utc": "2026-11-21T07:22:02.669351+00:00",
+  "artifacts": {
+    "source/overview.drawio": {
+      "sha256": "4e984a81b8b55138049aafc601dfbdbbbb5a837760a807e2a41fe4489a6e27eb",
+      "bytes": 231332
+    },
+    "overview.svg": {
+      "sha256": "573ebee32108e45e94452e5f5ccbedb27de3cce5a72aadcac0236ba6a7af690d",
+      "bytes": 263250
+    },
+    "overview.png": {
+      "sha256": "61e24f1b4a34eae3a481664777dd38193d3d5430fa3b71a1d20f03f7a711dd1f",
+      "bytes": 676634
+    }
+  }
+}

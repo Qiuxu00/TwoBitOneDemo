@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "scope": "Training and quantization; import/path plumbing changed, numerical research routines retained.",
+  "sources": [
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/quantizers.py",
+      "source_sha256": "3a38213c7fb2c545259281e4e9c868cabbfafb3ae15e38c93274f73cdfe6775f",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/quantization/core.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/grouped_quantizer.py",
+      "source_sha256": "27aacb556e764ba7d1830119dd0d7afed0268217fd82db7b9f8995e2a16f032d",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/quantization/grouped_quantizer.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/lowrank_quantizer.py",
+      "source_sha256": "8db2e14e93bd72d5bdbdb3a94270cbf0f5fb23c1c61157d1df775bce24acf543",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/quantization/lowrank_quantizer.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/group_scale_quantizer.py",
+      "source_sha256": "0860fb612152205f9e4e96e63647429afe4179d524900af77bf7b3d4ca963263",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/quantization/group_scale_quantizer.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/grouped_teacher.py",
+      "source_sha256": "8bd67087831a28809586aa3f13400649867902b95433423b206b1ee67ada4c91",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/models/grouped_teacher.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/protocol.py",
+      "source_sha256": "c39601bf10f8841827227d079a736038e53a9e44f0b6dcce65e8711be9f1c557",
+      "definitions": [
+        "digest",
+        "read_json",
+        "payload_path"
+      ]
+    },
+    {
+      "source": "FoldQuantVLA/experiments/run_rs_fourlevel_training_v2.py",
+      "source_sha256": "27d2cf9f09fa048883d01bafee01ee24d5d34891cc8eb5c389c19758ba637ec4",
+      "definitions": [
+        "configure_deterministic_runtime",
+        "move_tree",
+        "hidden_output",
+        "hidden_input",
+        "advance_input",
+        "block_forward",
+        "masked_mse",
+        "select_examples",
+        "prediction_config"
+      ]
+    },
+    {
+      "source": "FoldQuantVLA/experiments/candidate1_20261022/train_candidate.py",
+      "source_sha256": "759d9bbf881fb1737c0f6010045969038c2645d5b781ec352f6450fc318ad238",
+      "definitions": [
+        "atomic_json",
+        "emit",
+        "capture",
+        "stats",
+        "score"
+      ]
+    },
+    {
+      "source": "FoldQuantVLA/calibration/load_libero_samples.py",
+      "source_sha256": "58303af95c72dde8ed5770267a541586decf230e4fe8a9e39f8c7c9e68d90f8a",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/samples.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/runtime.py",
+      "source_sha256": "93a779eaa77520b48aff8b45d6972eb8715bed7097f1331305aff5b0bd735f86",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/runtime.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/lora_v2_20261021/train_lora.py",
+      "source_sha256": "c087c35a3c10c45e43a51292885eadbf58dcc275d9e2e6359775ad896bdeaa35",
+      "definitions": [
+        "seed_all",
+        "prediction_cfg",
+        "initialize_teacher"
+      ]
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_320_b4_20261104/common.py",
+      "source_sha256": "2f8d04a740b79ced0ced58fcf868303e253e210f62c4b47c9505f24ee228320f",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/main320/common.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_320_b4_20261104/base_train.py",
+      "source_sha256": "36d946bb0bda4c08e1faa0aac9af6ec006cca3388b34099b1b4bfb3fdd58e9c4",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/main320/base_train.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_320_b4_20261104/block_train.py",
+      "source_sha256": "64c2fee68daad80e20e31b5f4fd825f4bb736bd9f24ee1a07d21af611c22bc4c",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/main320/block_train.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_320_b4_20261104/global_train.py",
+      "source_sha256": "f1b44b41c7baaeec90e43b876e7e2621cebd4de6aaf850b97cc34ba6e7fd077c",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/main320/global_train.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_320_b4_20261104/batching.py",
+      "source_sha256": "f2fa4ebc75ba939c99464d1c4a4476be249f65f2925dbbe6123db92126f39c3b",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/main320/batching.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_320_b4_20261104/joint_action_path.py",
+      "source_sha256": "1854f05c6423a772c9e9a4be54f0d1e3c60f68828fa7b4d8b3dc314bc081d090",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/main320/joint_action_path.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_320_b4_20261104/verify_global_no_row.py",
+      "source_sha256": "c1a5dd6e909c0db9097fab44f07c14de928c57fd9529eecc468ba37172faa325",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/main320/verify_global_no_row.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_320_b4_20261104/verify_base_batch.py",
+      "source_sha256": "a8aded07307a8b60d8559b8c807dbdb4f9ba91241cd90caa1a4c34d3adc0a5ec",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/main320/verify_base_batch.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/common.py",
+      "source_sha256": "c370c2eeda0469687af9155b8ccf68ee84a394c507430763de0e74c701009b27",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/common.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/base_train.py",
+      "source_sha256": "b34d4ae346782578631c85bb906c8cf2d6da8fed2e745fb8399356e4ea18a05d",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/base_train.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/block_train.py",
+      "source_sha256": "26c8c4876049e1d29e9058d13ef0c2c567d2bd1c256cec1bc02d5dd751fe6c8a",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/block_train.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/global_train.py",
+      "source_sha256": "23dfdbd84bcd78257f15da36bbe92745317f3f93d6c871dc20d70e4773e89ccd",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/global_train.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/batching.py",
+      "source_sha256": "d535f7033ab84b367c78eba17671b95e7c36fea8ddb15716c1cad6325fbb05b8",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/batching.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/joint_action_path.py",
+      "source_sha256": "1854f05c6423a772c9e9a4be54f0d1e3c60f68828fa7b4d8b3dc314bc081d090",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/joint_action_path.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/verify_global_no_row.py",
+      "source_sha256": "8602edbc86be094a42e1085131b3bc82814c9d0d0f01ca9e6b0f56cffb1b05b1",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/verify_global_no_row.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/verify_base_batch.py",
+      "source_sha256": "f00196b32517d9789aacda9dca286e2c296a95e0c8be9fa1d89f6905631408df",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/verify_base_batch.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/memory_tracking.py",
+      "source_sha256": "f747f8ad79c8fa66bf0c9b6064d41f49f6beefbf62927d6b1f29185e44782eb7",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/scale640/memory_tracking.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/train_grouped_teacher.py",
+      "source_sha256": "05e9aee34d0376166d928874441605c4fddca3c140fd7cb9dbe24ab33eb14ffb",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/teacher_train.py"
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_four_suites_teacher_20261028/prepare.py",
+      "source_sha256": "7058470c278c8e34d5c7f73c75d23202a820b85fb983e840fba65ce4cb979a2c",
+      "definitions": [
+        "fetch_ranges",
+        "fetch",
+        "metadata",
+        "data"
+      ],
+      "destination": "src/w2a4_vla/training/extract_rlds.py",
+      "changes": "Explicit local destinations; abort unavailable shard instead of silently selecting different data; model downloading/assets paths excluded."
+    },
+    {
+      "source": "FoldQuantVLA/experiments/w2a4_single_640_b4_20261114/prepare_assets.py",
+      "source_sha256": "79f0cfc171867c670cc82c5ad5255f742f0c1077b59ffb5e03b813d54e10d039",
+      "definitions": "module",
+      "destination": "src/w2a4_vla/training/selection640.py"
+    },
+    {
+      "source": "FoldQuantVLA/scripts/download_model.py",
+      "source_sha256": "6b783674eb2b20056c00801692c96bff37751dfd8f2640fbc1ed73ab89e7019b",
+      "destination": "scripts/download_base_model.py",
+      "changes": "Safe main entry point and pinned metadata lookup added; original download/checksum logic retained."
+    }
+  ],
+  "released_files": {
+    "src/w2a4_vla/training/block_ops.py": "b897cdea5e00bba55a64ffc38e54919df5cdd2a033d091baeb78a5af842f2b24",
+    "src/w2a4_vla/training/capture.py": "de16655d2419f0b163d8f5acecfd097858274eb1873d3a7cf0a3eaf6c17c69c8",
+    "src/w2a4_vla/training/extract_rlds.py": "87a04d57388b9be08afd5559e161b0056a8ca9dded245e726b926d95c4fa9d03",
+    "src/w2a4_vla/training/model_loader.py": "b9b813462bb0c97391531a0da133707a85f39cc8e2ae0efd17e4678cd649b4b2",
+    "src/w2a4_vla/training/runtime.py": "aad4aecdd5a0fb4d40437b1aa25696a30e20989b9de22f26adb8793b3dd025e4",
+    "src/w2a4_vla/training/samples.py": "89925d3c4d338f103195ea35b846343fe168f6946692972631b19e57142448b8",
+    "src/w2a4_vla/training/selection640.py": "79f0cfc171867c670cc82c5ad5255f742f0c1077b59ffb5e03b813d54e10d039",
+    "src/w2a4_vla/training/teacher_train.py": "047508b4a43f579599731e99540fa009324151c3b5db850929909bb0c01adab1",
+    "src/w2a4_vla/training/__init__.py": "47e84833741a4ff067a0fa0472eb045371bcf3c808d24f18249e400ad7f0453e",
+    "src/w2a4_vla/training/main320/base_train.py": "f3e6e8dd6c5720b6f995e77fc4424dacd00233afb8332a73dc87503e61a62471",
+    "src/w2a4_vla/training/main320/batching.py": "d535f7033ab84b367c78eba17671b95e7c36fea8ddb15716c1cad6325fbb05b8",
+    "src/w2a4_vla/training/main320/block_train.py": "bec5ed2a405028ebfcc86b32d1603dfbcba5436e13b65573c9878331d9b83f79",
+    "src/w2a4_vla/training/main320/common.py": "f67a79069c763f9b5ed4536eda79b9b64652b3de624e73d197ba5e6215689804",
+    "src/w2a4_vla/training/main320/global_train.py": "2df0a6da8c99b7a4d85e45c5d816acb211715c502dd5820c931cb0fb30c009eb",
+    "src/w2a4_vla/training/main320/joint_action_path.py": "1854f05c6423a772c9e9a4be54f0d1e3c60f68828fa7b4d8b3dc314bc081d090",
+    "src/w2a4_vla/training/main320/verify_base_batch.py": "f3a9bd2e4e7e997e00b92fe4be64d623e8d30fab8b083ee875731bb088fd6d66",
+    "src/w2a4_vla/training/main320/verify_global_no_row.py": "0f78aa0e701345f6538ab405666b25f06b7e796b3908cae07f0f35ca1337a7ae",
+    "src/w2a4_vla/training/main320/__init__.py": "c197094fd7243dbc681b140ca0c0ed9180712d163ff4b1b6a12682284613c632",
+    "src/w2a4_vla/training/scale640/base_train.py": "1a1ac5877f77ce62cd92b9e810b6d265a147ace616d38d5ac86ac63460b37b80",
+    "src/w2a4_vla/training/scale640/batching.py": "d535f7033ab84b367c78eba17671b95e7c36fea8ddb15716c1cad6325fbb05b8",
+    "src/w2a4_vla/training/scale640/block_train.py": "1a8d29905ce1efd98ae0b3de96e513752c9112da596a1086f1c3d808f659679c",
+    "src/w2a4_vla/training/scale640/common.py": "46fb356bf22593d8a69a89759e0141051fc3704bcd548e4e79d3ef0d5e9a8c61",
+    "src/w2a4_vla/training/scale640/global_train.py": "b1b2634a38c0ef8d06cba0db8ffb6b8ac4a31f430a9d21817d8b36ac06bb4f51",
+    "src/w2a4_vla/training/scale640/joint_action_path.py": "1854f05c6423a772c9e9a4be54f0d1e3c60f68828fa7b4d8b3dc314bc081d090",
+    "src/w2a4_vla/training/scale640/memory_tracking.py": "f747f8ad79c8fa66bf0c9b6064d41f49f6beefbf62927d6b1f29185e44782eb7",
+    "src/w2a4_vla/training/scale640/verify_base_batch.py": "f3a9bd2e4e7e997e00b92fe4be64d623e8d30fab8b083ee875731bb088fd6d66",
+    "src/w2a4_vla/training/scale640/verify_global_no_row.py": "0f78aa0e701345f6538ab405666b25f06b7e796b3908cae07f0f35ca1337a7ae",
+    "src/w2a4_vla/training/scale640/__init__.py": "54539795953791a82744667d6e5e077c3b512b6739d5a2712c4e33af9f0403a6",
+    "src/w2a4_vla/quantization/core.py": "a056597c8f065315c09792b8b631245d150f8cdd4483ac6adabaf59332a05de4",
+    "src/w2a4_vla/quantization/grouped_quantizer.py": "0b092399c7fb16c59a10f633c6e8c1c84275b3d4b23ce3b9388ff41f472cb64e",
+    "src/w2a4_vla/quantization/group_scale_quantizer.py": "87c8390cc8e0f3db76d0b8e9339fa1390113ad3a08e9f748750c30e1cea4ec19",
+    "src/w2a4_vla/quantization/lowrank_quantizer.py": "2b07f59105abf65f4f9301776cdbd1463c3f5db152b563ebfa5abea67a26789d",
+    "src/w2a4_vla/quantization/__init__.py": "ed9d82f16c546ea88d77004b47f679d508027ef7ea4fc1f9145055547bd68d9d",
+    "src/w2a4_vla/models/teacher.py": "8346a7b4ded1e32129d6d6539fdf2d0603867d0d8fede029880b9eae85fed97c",
+    "src/w2a4_vla/models/grouped_teacher.py": "6fe573867d8c03739a8922b5fcc0b2fc932822eef9ab5729b3d7567dbc48a4ba",
+    "src/w2a4_vla/models/teacher_protocol.py": "9030e0911d004f3c5243ccd67f151a0be6147698505abebfc78fdba41d162b5f"
+  }
+}

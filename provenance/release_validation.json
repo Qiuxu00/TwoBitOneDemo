@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-21",
+  "source_status": "prepared_locally",
+  "repository": "https://github.com/Qiuxu00/TwoBitOneDemo",
+  "repository_access": "The authenticated account has write access to the private repository. The 320 model release is hosted there.",
+  "tests": {
+    "command": "python -m pytest tests -q",
+    "passed": 34,
+    "failed": 0,
+    "includes_cuda_tests": true,
+    "python": "3.12",
+    "torch": "2.10.0+cu128",
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "source_checks": {
+    "ruff": "passed",
+    "compileall": "passed",
+    "local_links_and_manifests": "passed",
+    "sdist_and_wheel_build": "passed",
+    "independent_cold_review": "five findings resolved; see cold_review.json"
+  },
+  "full_model_validation": {
+    "model": "oft-libero-1280",
+    "scope": "One real held-out observation, two images and robot state",
+    "shape": [
+      8,
+      7
+    ],
+    "reference_vs_packed_vs_vision_graph": "bit-identical",
+    "max_abs_error": 0.0,
+    "record": "runtime_validation.json"
+  },
+  "paper_results": "Recorded original experiments; the complete training and 600-episode evaluation were not repeated during release preparation",
+  "weights": {
+    "oft-libero-1280": "complete local artifact with per-file SHA256 and archive CRC verification",
+    "oft-libero-320": "Complete checkpoint from the 320 retraining run with all 32 original block hashes reproduced. Archive CRC and per-file SHA256 verified. Retraining evaluation reproduced 448 successes in 600 episodes. The GitHub release assets were verified against their local SHA256 digests.",
+    "oft-libero-640": "complete local final artifact, matched to archived selected epoch 4 and 474/600 evaluation; SHA256 and full-model single-observation validation passed"
+  },
+  "additional_full_model_validation": {
+    "model": "oft-libero-640",
+    "scope": "One real validation observation",
+    "record": "runtime_validation_640.json",
+    "shape": [
+      8,
+      7
+    ],
+    "reference_vs_packed_vs_vision_graph": "bit-identical",
+    "max_abs_error": 0.0
+  },
+  "model_320_inference_check": {
+    "model": "oft-libero-320",
+    "scope": "One real validation observation through scripts/infer.py",
+    "shape": [
+      8,
+      7
+    ],
+    "mode": "packed",
+    "vision_graph": true,
+    "observation_sha256": "44dbd31f9356bad4d7500d3f7bec1da1510affec116cdfde2fe0bb2e527471a7",
+    "passed": true
+  }
+}
