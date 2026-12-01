@@ -10,7 +10,7 @@
 <p align="center">
   <b>Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models</b><br>
   Xuhong Qiu<sup>1</sup>, Zhuoyu Wu<sup>2</sup>, Qiawei Zheng<sup>3</sup>, Wenhui Ou<sup>3</sup><br>
-  <sup>1</sup>Southeast University &emsp; <sup>2</sup>Monash University Malaysia &emsp; <sup>3</sup>HKUST
+  <sup>1</sup>Southeast University &emsp; <sup>2</sup>Monash University &emsp; <sup>3</sup>HKUST
 </p>
 
 <p align="center">
