@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="150" viewBox="0 0 930 150">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<rect x="5" y="5" width="215" height="140" rx="16" fill="#f5f6ff" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="112.5" y="68" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="url(#g)">3.4×</text>
+<text x="112.5" y="98" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#1e1b4b">smaller model</text>
+<text x="112.5" y="122" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#6b7280">15.5 GB → 4.5 GB</text>
+<rect x="240" y="5" width="215" height="140" rx="16" fill="#f5f6ff" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="347.5" y="68" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="url(#g)">−68%</text>
+<text x="347.5" y="98" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#1e1b4b">peak GPU memory</text>
+<text x="347.5" y="122" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#6b7280">15.8 GB → 5.0 GB</text>
+<rect x="475" y="5" width="215" height="140" rx="16" fill="#f5f6ff" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="582.5" y="68" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="url(#g)">1 demo</text>
+<text x="582.5" y="98" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#1e1b4b">per task to recover</text>
+<text x="582.5" y="122" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#6b7280">0.12% of fine-tuning data</text>
+<rect x="710" y="5" width="215" height="140" rx="16" fill="#f5f6ff" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="817.5" y="68" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="url(#g)">86%</text>
+<text x="817.5" y="98" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#1e1b4b">LIBERO success</text>
+<text x="817.5" y="122" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#6b7280">BF16: 97% · 4 demos / task</text>
+</svg>

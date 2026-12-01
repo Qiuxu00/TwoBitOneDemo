@@ -1,162 +1,289 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/logo-dark.svg">
+    <img src="docs/assets/brand/logo.svg" width="560" alt="TwoBitOneDemo">
+  </picture>
+</p>
 
-# TwoBitOneDemo
+<h3 align="center">A 7B robot policy in 5 GB of GPU memory, recovered from one demo per task.</h3>
 
-### Two Bits per Weight, One Demo per Task
+<p align="center">
+  <b>Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models</b><br>
+  Xuhong Qiu<sup>1</sup>, Zhuoyu Wu<sup>2</sup>, Qiawei Zheng<sup>3</sup>, Wenhui Ou<sup>3</sup><br>
+  <sup>1</sup>Southeast University &emsp; <sup>2</sup>Monash University Malaysia &emsp; <sup>3</sup>HKUST
+</p>
 
-**Data-Efficient W2A4 Quantization of VLA Models**
+<p align="center">
+  <a href="https://arxiv.org/abs/2611.41603"><img src="https://img.shields.io/badge/arXiv-2611.41603-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv"></a>
+  <a href="https://github.com/Qiuxu00/TwoBitOneDemo/releases/tag/weights-320-v1"><img src="https://img.shields.io/badge/Weights-Release-4f46e5?style=flat-square&logo=github&logoColor=white" alt="Weights"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square" alt="License"></a>
+</p>
 
-[Method](#method) · [Checkpoints](#checkpoints) · [Quick start](#quick-start) · [Results](#results) · [Reproduce](#reproduce)
+<p align="center">
+  <img src="docs/assets/brand/cost.gif" width="90%" alt="Peak GPU memory of OpenVLA-OFT drops from 15.83 GB in BF16 to 4.99 GB with TwoBitOneDemo, which fits in an 8 GB GPU">
+</p>
 
-</div>
+## News
 
-TwoBitOneDemo recovers a **vision-language-action (VLA) policy** after quantizing its language projections to **2-bit weights and 4-bit input activations (W2A4)**. A frozen W4A4 teacher guides three stages of recovery. The learned corrections are folded into the packed weights for inference.
+- **[2026/11]** The paper is released on [arXiv](https://arxiv.org/abs/2611.41603).
+- **[2026/11]** We release the training, export and inference code, and the `oft-libero-320` W2A4 checkpoint.
 
-| One demonstration per task | Expanded training | Compact inference |
-|:---:|:---:|:---:|
-| **74.67%** LIBERO success with 320 training observations | **86.33%** LIBERO success with the 1280/320/320 recipe | **4.993 GB** peak allocated VRAM on RTX 3090 |
+## Takeaway
 
-<a href="docs/assets/overview.png">
-  <img src="docs/assets/overview.png" width="100%" alt="Paper Figure 2. The W2A4 student is trained by group-wise base calibration, block-wise LoRA refinement, and global action refinement against a frozen W4A4 teacher.">
-</a>
+> **A 7B vision-language-action policy can run with 2-bit weights and 4-bit activations, and you only need one
+> demonstration per task to recover it.** TwoBitOneDemo cuts the model from 15.5 GB to 4.5 GB and peak GPU memory
+> from 15.8 GB to 5.0 GB. It keeps 74.67% LIBERO success from 1 demo per task and 86.33% from 4, and all training
+> runs on a single RTX 3090.
 
-*Paper Fig. 2. The same observation feeds the student and teacher. Yellow marks trainable parameters, purple marks frozen modules, and dashed red arrows mark gradient flow.* [Vector figure](docs/assets/overview.svg) · [Editable draw.io source](docs/assets/source/overview.drawio)
+<p align="center">
+  <img src="docs/assets/brand/highlights.svg" width="100%" alt="3.4x smaller model, 68% less peak GPU memory, 1 demo per task, 86% LIBERO success">
+</p>
 
-## Method
+## Why quantize a VLA?
 
-| Stage | What is learned | Supervision |
-|---|---|---|
-| **I. Group-wise base calibration** | Clipping bounds for the current quantized block | Teacher block outputs |
-| **II. Block-wise LoRA refinement** | Low-rank factors and group-scale corrections within weight requantization | Teacher block outputs |
-| **III. Global action refinement** | Coordinated corrections across all 32 language blocks | Teacher continuous action chunks |
+A robot carries its compute on board. In BF16, OpenVLA-OFT needs **15.8 GB** of GPU memory just to predict actions,
+which is more than 8 GB and 12 GB GPUs offer. Quantizing weights to 2 bits and activations to 4 bits shrinks the
+policy, but it also breaks control. Under W2A4, the strongest post-training baseline (GPTQ*) falls from 97.33% to
+**36.50%** success, and AWQ and QVLA fail completely.
 
-The main recipe uses eight observations from one demonstration per task across 40 LIBERO tasks. Checkpoint selection uses a separate 640-observation development set. In Fig. 2, **LoRA\*** denotes the low-rank factors and learned group-scale corrections inside requantization. Export folds both into the W2 codes and group metadata.
+TwoBitOneDemo makes W2A4 practical while keeping every step cheap:
 
-- **Recover control from limited data.** OpenVLA-OFT reaches 74.67% mean success with 320 observations, **38.17 percentage points above GPTQ\***. Removing global action refinement lowers success to 43.33%, showing why matching block outputs alone leaves part of the control error unresolved.
-- **Reduce the training memory requirement.** The frozen W4A4 teacher reaches 74.67% versus 68.67% under BF16 supervision and lowers the estimated teacher-plus-student Stage III footprint from **24.74 GB to 15.94 GB**.
-- **Spend additional training data on policy quality.** Doubling Stage I–III observations at the same rank and batch size raises mean success from **74.67% to 79.00%**. The larger 1280/320/320 recipe reaches **86.33%** with the same deployed W2A4 representation.
+| | BF16 OpenVLA-OFT | TwoBitOneDemo (W2A4) | Saving |
+|:--|:--:|:--:|:--:|
+| Model on disk | 15.45 GB | **4.49 GB** | **3.4× smaller** |
+| Peak GPU memory at inference | 15.83 GB | **4.99 GB** | **−68%** |
+| Recovery data | full fine-tuning set | **1 demo per task** (320 obs.) | **0.12% of the data** |
+| Training memory, Stage III | 24.74 GB with a BF16 teacher | **15.94 GB** with a W4A4 teacher | **−36%**, fits a 24 GB GPU |
+| Training hardware | – | **1× RTX 3090, 13.9 h** | consumer GPU |
 
-[Method and training ablations](docs/method.md)
+The frozen W4A4 teacher is both cheaper and better: it reaches 74.67% success, against 68.67% with a BF16 teacher.
 
-## Checkpoints
+## How it works
 
-| OpenVLA-OFT checkpoint | Stage I / II / III observations | LIBERO success | Weights | Model card |
-|---|---:|---:|---|---|
-| `oft-libero-320` | 320 / 320 / 320 | 74.67% (448/600) | [GitHub Release](https://github.com/Qiuxu00/TwoBitOneDemo/releases/tag/weights-320-v1) | [320](model_zoo/oft-libero-320.md) |
-| `oft-libero-640` | 640 / 640 / 640 | 79.00% (474/600) | Local bundle prepared | [640](model_zoo/oft-libero-640.md) |
-| `oft-libero-1280` | 1280 / 320 / 320 | 86.33% (518/600) | Local bundle prepared | [1280](model_zoo/oft-libero-1280.md) |
+<p align="center">
+  <img src="docs/assets/overview.png" width="100%" alt="TwoBitOneDemo overview">
+</p>
 
-The 320 download requires repository access. The release includes a **3.55 GB** split archive, SHA256 checksums, and a model card. Each complete bundle contains the packed language weights, shared tensors, action head, and tokenizer and processor files. [Checkpoint guide](docs/checkpoints.md) · [Machine-readable catalog](model_zoo/catalog.json)
+1. **Groupwise clipping calibration.** This stage learns per-group clipping bounds against the teacher's block outputs.
+2. **Quantization-aware low-rank compensation.** This stage learns low-rank and group-scale corrections *through*
+   2-bit requantization.
+3. **Global action supervision.** This stage refines all 32 language blocks jointly against the teacher's actions.
 
-## Quick start
-
-**1. Install the runtime.** The paper experiments used Linux, Python 3.10, CUDA 12.1, and PyTorch 2.2.0. Follow the [installation guide](docs/install.md) for the matching CUDA PyTorch and Triton versions.
-
-~~~bash
-git clone https://github.com/Qiuxu00/TwoBitOneDemo.git
-cd TwoBitOneDemo
-python -m pip install -e ".[oft]"
-~~~
-
-**2. Download and extract the 320 checkpoint.** Use the [release instructions](https://github.com/Qiuxu00/TwoBitOneDemo/releases/tag/weights-320-v1) or run the following on Linux with an authenticated GitHub CLI.
-
-<details>
-<summary>Download, combine, and verify the release files</summary>
-
-~~~bash
-mkdir -p checkpoints/download-320
-(
-  cd checkpoints/download-320
-  gh release download weights-320-v1 -R Qiuxu00/TwoBitOneDemo \
-    -p 'oft-libero-320.zip.part-*' -p 'oft-libero-320.SHA256SUMS' --skip-existing &&
-  cat oft-libero-320.zip.part-* > oft-libero-320.zip &&
-  sha256sum -c oft-libero-320.SHA256SUMS &&
-  python -m zipfile -e oft-libero-320.zip ..
-)
-~~~
-
-</details>
-
-**3. Predict an action chunk.** The input JSON supplies the front and wrist images, a task instruction, and robot state. See the [observation format](docs/evaluation.md#one-observation-to-an-action-chunk) for an example and how to extract a real validation observation.
-
-~~~bash
-export BUNDLE="$PWD/checkpoints/oft-libero-320"
-python scripts/verify_checkpoint.py \
-  --manifest model_zoo/oft-libero-320.manifest.json --root "$BUNDLE"
-python scripts/prepare_model.py --bundle "$BUNDLE" \
-  --oft-repo third_party/openvla-oft --fetch-oft --output local/assets.json
-python scripts/infer.py --assets local/assets.json --bundle "$BUNDLE" \
-  --observation observation.json --output outputs/actions.json
-~~~
-
-`actions.json` contains **8 actions × 7 values**. For a simulator rollout or latency measurements, follow the [evaluation guide](docs/evaluation.md).
+At export, the corrections fold into the W2 codes, so the deployed model has **no adapter branch**. A packed runtime
+with fused CUDA kernels runs 3.3× faster than an unoptimized W2A4 path.
 
 ## Results
 
-### Closed-loop control and data scaling
+**Comparison under W2A4.** All methods quantize OpenVLA-OFT and are evaluated on 600 LIBERO episodes.
 
-<a href="docs/assets/recovery.png">
-  <img src="docs/assets/recovery.png" width="100%" alt="OpenVLA-OFT success across four LIBERO suites and average success. A second panel compares 320, 640, and 1280 training configurations and their training times.">
-</a>
+| Method | Precision | Avg. Success (%) |
+|:--|:--:|:--:|
+| OpenVLA-OFT | BF16 | 97.33 |
+| AWQ | W2A4 | 0.00 |
+| QVLA | W2A4 | 0.00 |
+| RTN | W2A4 | 16.83 |
+| OmniQuant | W2A4 | 19.83 |
+| GPTQ* | W2A4 | 36.50 |
+| **TwoBitOneDemo** | **W2A4** | **74.67** |
 
-*Paper Figs. 1 and 8. Each LIBERO suite uses 150 episodes. GPTQ\* is GPTQ adapted to four-bit input activations. QVLA uses mixed weight precision. The radar plot's training-time axis runs from 0 h at the rim to 50 h at the center.*
+**Scaling with demonstrations.** All three recipes deploy the same W2A4 format.
 
-| OpenVLA-OFT method | Spatial | Object | Goal | Long | Mean |
-|---|---:|---:|---:|---:|---:|
-| BF16 | 97.33 | 99.33 | 98.00 | 94.67 | 97.33 |
-| GPTQ\* | 60.67 | 65.33 | 6.67 | 13.33 | 36.50 |
-| **TwoBitOneDemo · 320** | **83.33** | **80.00** | **55.33** | **80.00** | **74.67** |
+| Recipe | Demos per task | Training obs. (Stage I / II / III) | Avg. Success (%) | Training time |
+|:--|:--:|:--:|:--:|:--:|
+| `oft-libero-320` | 1 | 320 / 320 / 320 | 74.67 | 13.9 h |
+| `oft-libero-640` | 2 | 640 / 640 / 640 | 79.00 | 26.8 h |
+| `oft-libero-1280` | 4 | 1280 / 320 / 320 | **86.33** | 40.0 h |
 
-Values are success percentages. At fixed rank 32 and batch size 4, the 640 recipe improves mean success by **4.33 percentage points** over 320. The 1280 recipe also uses rank 8 and batch size 1, with the extra observations assigned to Stage I. [Full paper results and measurement definitions](docs/results.md)
+**Efficiency.** These figures are latency per eight-action chunk and peak allocated memory, measured on an RTX 3090.
 
-### Storage and inference
+| Implementation | Latency (ms) | Peak Memory (GB) |
+|:--|:--:|:--:|
+| BF16 | 201.57 | 15.83 |
+| W2A4, separate LoRA branch | 738.25 | 15.61 |
+| W2A4, LoRA merged | 418.38 | 4.90 |
+| **W2A4, packed + CUDA kernels** | **225.37** | **4.99** |
 
-<a href="docs/assets/runtime.png">
-  <img src="docs/assets/runtime.png" width="100%" alt="Runtime ablation from paper Table V showing latency and peak allocated VRAM for BF16 and five W2A4 configurations on an RTX 3090.">
-</a>
+<sub>GPTQ* is GPTQ adapted to 4-bit activations, and QVLA uses mixed weight precision. Per-suite results and
+ablations are in the paper and in [docs/results.md](docs/results.md).</sub>
 
-*Paper Table V. Latency is measured per eight-action prediction on an RTX 3090.*
+## Contents
 
-- **3.441× full-model storage compression.** OpenVLA-OFT goes from 15.452 GB in BF16 to 4.491 GB in W2A4, including the untouched modules and metadata.
-- **3.28× faster than the unoptimized W2A4 path.** Packing, buffer reuse, CUDA optimizations and folding the low-rank branch reduce latency from 738.25 ms to **225.37 ms**. The BF16 reference is 201.57 ms.
-- **68.46% less peak allocated VRAM than BF16.** The complete optimized W2A4 path uses 4.993 GB versus 15.832 GB. The current runtime reconstructs BF16 operands for matrix multiplication.
+1. [Installation](#1-installation)
+2. [Models](#2-models)
+3. [Data Preparation](#3-data-preparation)
+4. [Training](#4-training)
+5. [Evaluation](#5-evaluation)
+6. [Inference](#6-inference)
+7. [Citation](#citation)
 
-The paper also evaluates a Qwen-based StarVLA policy. Its W2A4 configuration reaches **46.50%** mean success and **165.17 ms** latency, the lowest latency among the evaluated W2A4 implementations on that policy. The executable recipes and weights above are for OpenVLA-OFT. [StarVLA comparison and runtime ablation](docs/results.md)
+## 1. Installation
 
-## Reproduce
+Requirements: Linux with an NVIDIA GPU, Python 3.10, PyTorch 2.2.0 with CUDA 12.1, and Triton 2.2.0.
 
-| Task | Entry point | Guide |
-|---|---|---|
-| Prepare the calibration and recovery observations | `scripts/prepare_data.py` | [Data preparation](docs/reproduce.md) |
-| Recover a W2A4 policy in three stages | `scripts/train.py` | [320 and 640 training recipes](docs/reproduce.md) |
-| Export the selected final checkpoint | `scripts/export_checkpoint.py` | [Export and verification](docs/checkpoints.md#export-a-newly-trained-model) |
-| Run the 600-episode LIBERO protocol | `scripts/evaluate.py` | [Closed-loop evaluation](docs/evaluation.md#the-600-episode-paper-protocol) |
-| Measure latency and memory | `scripts/benchmark.py` | [Runtime benchmark](docs/evaluation.md#runtime-benchmark) |
-| Update an editable figure | `scripts/build_figures.py` | [Figure sources and export](docs/figures.md) |
+```bash
+git clone https://github.com/Qiuxu00/TwoBitOneDemo.git
+cd TwoBitOneDemo
 
-~~~text
-src/w2a4_vla/   Quantization, teacher/student training, model adapters, and runtime
-scripts/        Download, prepare, train, export, infer, evaluate, and benchmark
-configs/        Named training recipes and the paper's LIBERO episode plan
-model_zoo/      Model cards and SHA256 file manifests
-docs/           Usage guides, paper results, and editable figures
-tests/          Quantization, export, artifact integrity, and runtime checks
-~~~
+conda create -n twobitonedemo python=3.10 -y
+conda activate twobitonedemo
+pip install torch==2.2.0 torchvision==0.17.0 --index-url https://download.pytorch.org/whl/cu121
+pip install -e ".[oft,dev]" triton==2.2.0
 
-Run the CPU tests with `python -m pytest tests -m "not cuda and not integration"` after installing the `dev` extras.
+# upstream policy and simulator, pinned to the recorded revisions
+git clone https://github.com/moojink/openvla-oft.git third_party/openvla-oft
+git -C third_party/openvla-oft checkout e4287e94541f459edc4feabc4e181f537cd569a8
+git clone https://github.com/Lifelong-Robot-Learning/LIBERO.git third_party/LIBERO
+git -C third_party/LIBERO checkout 8f1084e3132a39270c3a13ebe37270a43ece2a01
+pip install -e third_party/LIBERO -e ".[evaluation]"
+```
+
+For other PyTorch and CUDA versions, see [docs/install.md](docs/install.md).
+
+## 2. Models
+
+| Model | Demos per task | Avg. Success (%) | Download |
+|:--|:--:|:--:|:--:|
+| `oft-libero-320` | 1 | 74.67 | [Release](https://github.com/Qiuxu00/TwoBitOneDemo/releases/tag/weights-320-v1) · [Card](model_zoo/oft-libero-320.md) |
+| `oft-libero-640` | 2 | 79.00 | Coming soon · [Card](model_zoo/oft-libero-640.md) |
+| `oft-libero-1280` | 4 | 86.33 | Coming soon · [Card](model_zoo/oft-libero-1280.md) |
+
+All models are quantized from
+[openvla-7b-oft-finetuned-libero-spatial-object-goal-10](https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10).
+The 320 release is a 3.55 GB split archive with SHA256 checksums:
+
+```bash
+mkdir -p checkpoints/download-320 && cd checkpoints/download-320
+gh release download weights-320-v1 -R Qiuxu00/TwoBitOneDemo \
+    -p 'oft-libero-320.zip.part-*' -p 'oft-libero-320.SHA256SUMS' --skip-existing
+cat oft-libero-320.zip.part-* > oft-libero-320.zip
+sha256sum -c oft-libero-320.SHA256SUMS
+python -m zipfile -e oft-libero-320.zip .. && cd ../..
+```
+
+<details>
+<summary>Bundle layout</summary>
+
+```
+checkpoints/oft-libero-320/
+├── artifact_manifest.json     # identity, file roles, byte counts, SHA256
+├── blocks/00 ... 31/
+│   ├── packed.pt              # seven W2A4 projections per block, corrections folded in
+│   └── complete.json
+├── shared_unquantized.pt      # vision encoder, embeddings, norms, action head, proprio projector
+└── checkpoint/                # tokenizer, config, processor and task statistics
+```
+
+See [docs/checkpoints.md](docs/checkpoints.md) for the full format.
+
+</details>
+
+## 3. Data Preparation
+
+Download the BF16 base model at its recorded revision:
+
+```bash
+python scripts/download_base_model.py --output artifacts/base_oft
+```
+
+Training uses eight observations from one trajectory of each of the 40 LIBERO tasks, 320 observations in total.
+Checkpoints are selected on a disjoint set of 640 observations. Place the recorded `samples.npz` and its
+`manifest.json` in `data/samples`, then build the assets:
+
+```bash
+python scripts/prepare_data.py \
+    --samples-dir data/samples \
+    --checkpoint artifacts/base_oft \
+    --oft-repo third_party/openvla-oft \
+    --custom-llama-path third_party/transformers-openvla-oft/custom_modeling_llama.py \
+    --output-dir data/assets
+```
+
+If you do not have the recorded samples, add `--extract-rlds --libero-repo third_party/LIBERO` to extract them from
+`openvla/modified_libero_rlds`. This requires TensorFlow and a large download.
+
+## 4. Training
+
+The full pipeline runs on one 24 GB GPU. Training `oft-libero-320` takes 13.9 hours on an RTX 3090.
+
+| Step | `--stage` | Supervision |
+|:--|:--:|:--|
+| W4A4 teacher calibration | `teacher` | BF16 block outputs |
+| Stage I: groupwise clipping calibration | `base` | Teacher block outputs |
+| Stage II: quantization-aware low-rank compensation | `block` | Teacher block outputs |
+| Stage III: global action supervision | `global` | Teacher action chunks |
+
+```bash
+# frozen W4A4 teacher, shared by all recipes
+python scripts/train.py --stage teacher --assets data/assets/teacher_assets.json --output artifacts/w4a4_teacher
+
+# Stage I and Stage II
+python scripts/train.py --recipe main320 --stage base --assets data/assets/main320_assets.json \
+    --teacher artifacts/w4a4_teacher --output outputs/main320/base
+python scripts/train.py --recipe main320 --stage block --assets data/assets/main320_assets.json \
+    --teacher artifacts/w4a4_teacher --base outputs/main320/base --output outputs/main320/block
+
+# Stage III, after checking the full-model execution path
+python scripts/train.py --recipe main320 --stage verify-global --assets data/assets/main320_assets.json \
+    --teacher artifacts/w4a4_teacher --base outputs/main320/base --block-run outputs/main320/block \
+    --output outputs/main320/global_verification
+python scripts/train.py --recipe main320 --stage global --assets data/assets/main320_assets.json \
+    --teacher artifacts/w4a4_teacher --base outputs/main320/base --block-run outputs/main320/block \
+    --execution-verification outputs/main320/global_verification/summary.json \
+    --output outputs/main320/global
+
+# fold the corrections into W2 codes and build a verified bundle
+python scripts/export_checkpoint.py --source outputs/main320/global --template checkpoints/oft-libero-320 \
+    --model-id oft-libero-320 --output exports/oft-libero-320
+```
+
+For the 640 recipe, replace `main320` with `scale640`. To resume a run, repeat its command with the same output
+directory. Hyperparameters for each stage are in [docs/reproduce.md](docs/reproduce.md).
+
+## 5. Evaluation
+
+```bash
+export BUNDLE=checkpoints/oft-libero-320
+python scripts/verify_checkpoint.py --manifest model_zoo/oft-libero-320.manifest.json --root $BUNDLE
+python scripts/prepare_model.py --bundle $BUNDLE --oft-repo third_party/openvla-oft --fetch-oft \
+    --output local/assets.json
+
+# 600 episodes: 4 suites × 10 tasks × 15 initial states
+export MUJOCO_GL=egl
+python scripts/evaluate.py --assets local/assets.json --bundle $BUNDLE \
+    --plan configs/evaluation_plan_600.json --output outputs/libero_eval
+```
+
+For the protocol and the latency benchmark (`scripts/benchmark.py`), see [docs/evaluation.md](docs/evaluation.md).
+
+## 6. Inference
+
+An observation is a JSON file with the front and wrist images, the instruction and the 8-dimensional robot state.
+See [docs/evaluation.md](docs/evaluation.md#one-observation-to-an-action-chunk) for the format.
+
+```bash
+python scripts/infer.py --assets local/assets.json --bundle $BUNDLE \
+    --observation observation.json --output outputs/actions.json
+```
+
+The output is a chunk of 8 actions with 7 values each.
+
+## Acknowledgements
+
+This project builds on [OpenVLA-OFT](https://github.com/moojink/openvla-oft) and
+[LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO). We also thank the authors of
+[AWQ](https://github.com/mit-han-lab/llm-awq), [QVLA](https://github.com/AutoLab-SAI-SJTU/QVLA) and
+[ActQuant](https://github.com/arashakb/ActQuant) for releasing their code.
+
+The code is released under the [MIT license](LICENSE). Third-party code and model weights keep their own terms; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Citation
 
-~~~bibtex
-@misc{twobitonedemo2026,
-  title = {Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models},
-  year = {2026},
-  note = {Submitted manuscript}
+```bibtex
+@article{qiu2026twobitonedemo,
+  title   = {Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models},
+  author  = {Qiu, Xuhong and Wu, Zhuoyu and Zheng, Qiawei and Ou, Wenhui},
+  journal = {arXiv preprint arXiv:2611.41603},
+  year    = {2026}
 }
-~~~
-
-## Acknowledgments and license
-
-This project builds on [OpenVLA-OFT](https://github.com/moojink/openvla-oft) and [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO). The repository follows the usage and checkpoint organization of [ActQuant](https://github.com/arashakb/ActQuant), [AWQ](https://github.com/mit-han-lab/llm-awq), and [QVLA](https://github.com/AutoLab-SAI-SJTU/QVLA).
-
-Original code uses the [MIT License](LICENSE). Third-party code, model weights, and upstream assets retain their respective terms. [Third-party notices](THIRD_PARTY_NOTICES.md)
+```

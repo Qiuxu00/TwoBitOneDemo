@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="250" viewBox="0 0 920 250">
+<rect x="1" y="1" width="918" height="248" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="30" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#111827">What 2-bit quantization saves on OpenVLA-OFT (7B)</text>
+<rect x="670" y="28" width="14" height="14" rx="3" fill="#d1d5db"/><text x="690" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#374151">BF16</text>
+<rect x="750" y="28" width="14" height="14" rx="3" fill="#6366f1"/><text x="770" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#374151">TwoBitOneDemo</text>
+<text x="30" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#111827">Model size</text>
+<rect x="190" y="78" width="580.5" height="22" rx="5" fill="#d1d5db"/>
+<text x="780.5" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b7280">15.45 GB</text>
+<rect x="190" y="106" width="168.7" height="22" rx="5" fill="#6366f1"/>
+<text x="368.7" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#4338ca">4.49 GB</text>
+<text x="448.7" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#059669">−71%</text>
+<text x="30" y="186" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#111827">Peak GPU memory</text>
+<rect x="190" y="156" width="594.8" height="22" rx="5" fill="#d1d5db"/>
+<text x="794.8" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b7280">15.83 GB</text>
+<rect x="190" y="184" width="187.5" height="22" rx="5" fill="#6366f1"/>
+<text x="387.5" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#4338ca">4.99 GB</text>
+<text x="467.5" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#059669">−68%</text>
+<text x="30" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#6b7280">Storage includes unquantized modules and metadata. Peak memory is the allocated memory during inference on an RTX 3090.</text>
+</svg>
